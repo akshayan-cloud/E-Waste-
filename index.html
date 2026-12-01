@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoCycle - E-Waste Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="topbar">
+        <div class="logo">🌱 EcoCycle</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#register">Register E-Waste</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#agent">Agent Dashboard</a>
+            <a href="#guide">Disposal Guide</a>
+        </nav>
+    </header>
+
+    <!-- HOME -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <span class="small-title">A GREENER TOMORROW STARTS TODAY</span>
+            <h1>Give Your E-Waste a <span>New Life</span></h1>
+
+            <p>
+                Dispose of electronic waste responsibly.
+                Join EcoCycle and help create a cleaner,
+                safer and greener environment.
+            </p>
+
+            <a href="#register" class="primary-btn">Register E-Waste</a>
+            <a href="#about" class="secondary-btn">Learn More</a>
+        </div>
+
+        <div class="hero-art">
+            <div class="circle">♻️</div>
+            <span class="float-icon icon-one">📱</span>
+            <span class="float-icon icon-two">💻</span>
+            <span class="float-icon icon-three">🔋</span>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="section-heading">
+            <span class="small-title">ABOUT ECOCYCLE</span>
+            <h2>Making E-Waste Management Easy</h2>
+            <p>
+                EcoCycle helps people register electronic waste
+                and manage its collection and recycling process.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Easy Registration</h3>
+                <p>Register unwanted electronic items through a simple form.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Collection Management</h3>
+                <p>Track collection requests and update their progress.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">♻️</div>
+                <h3>Responsible Recycling</h3>
+                <p>Encourage responsible disposal of electronic waste.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- REGISTRATION FORM -->
+    <section class="section registration-section" id="register">
+        <div class="section-heading">
+            <span class="small-title">REGISTER YOUR E-WASTE</span>
+            <h2>Submit a Collection Request</h2>
+            <p>Enter your details and information about your electronic waste.</p>
+        </div>
+
+        <div class="form-card">
+            <form id="ewasteForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="person">Full Name</label>
+                        <input type="text" id="person" required
+                               placeholder="Enter your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Contact Number</label>
+                        <input type="tel" id="phone" required
+                               pattern="[6-9][0-9]{9}"
+                               maxlength="10"
+                               placeholder="10-digit mobile number">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">E-Waste Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Mobile Phone</option>
+                            <option>Laptop</option>
+                            <option>Computer</option>
+                            <option>Battery</option>
+                            <option>Charger and Cables</option>
+                            <option>Television</option>
+                            <option>Printer</option>
+                            <option>Other Electronics</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Quantity</label>
+                        <input type="number" id="quantity" min="1"
+                               required placeholder="Enter quantity">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight">Approximate Weight (kg)</label>
+                        <input type="number" id="weight" min="0.1"
+                               step="0.1" required placeholder="Example: 2.5">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="method">Collection Method</label>
+                        <select id="method" required>
+                            <option value="">Select method</option>
+                            <option>Pickup Request</option>
+                            <option>Drop-off</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="address">Address</label>
+                        <textarea id="address" rows="3" required
+                                  placeholder="Enter your complete address"></textarea>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="notes">Additional Information</label>
+                        <textarea id="notes" rows="3"
+                                  placeholder="Any additional details (optional)"></textarea>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Submit Request
+                </button>
+
+                <p id="formMessage"></p>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- USER DASHBOARD -->
+    <section class="section dashboard-section" id="dashboard">
+        <div class="section-heading">
+            <span class="small-title">YOUR ACTIVITY</span>
+            <h2>E-Waste Dashboard</h2>
+            <p>View the collection request statistics.</p>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <span>📦</span>
+                <h3 id="itemCount">0</h3>
+                <p>Total Items</p>
+            </div>
+
+            <div class="stat-card">
+                <span>📋</span>
+                <h3 id="requestCount">0</h3>
+                <p>Total Requests</p>
+            </div>
+
+            <div class="stat-card">
+                <span>⚖️</span>
+                <h3 id="weightTotal">0 kg</h3>
+                <p>Total Weight</p>
+            </div>
+
+            <div class="stat-card">
+                <span>⏳</span>
+                <h3 id="pendingCount">0</h3>
+                <p>Pending Requests</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- REQUEST TABLE -->
+    <section class="section request-section">
+        <div class="section-heading">
+            <span class="small-title">REQUEST DETAILS</span>
+            <h2>Submitted E-Waste Requests</h2>
+            <p>View and manage registered requests.</p>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Weight</th>
+                        <th>Method</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="requestRows">
+                    <tr>
+                        <td colspan="9" class="empty">
+                            No requests submitted yet.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- COLLECTION AGENT DASHBOARD -->
+    <section class="section agent-section" id="agent">
+        <div class="section-heading">
+            <span class="small-title">COLLECTION MANAGEMENT</span>
+            <h2>Collection Agent Dashboard</h2>
+            <p>Manage submitted e-waste collection requests and update their status.</p>
+        </div>
+
+        <div class="agent-info">
+            <span>🚚</span>
+            <div>
+                <h3>Collection Agent Panel</h3>
+                <p>Review requests, accept collections and update their progress.</p>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Customer</th>
+                        <th>Phone</th>
+                        <th>Address</th>
+                        <th>Item</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="agentRows">
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No collection requests available.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- DISPOSAL GUIDE -->
+    <section class="section guide-section" id="guide">
+        <div class="section-heading">
+            <span class="small-title">DISPOSAL GUIDE</span>
+            <h2>How to Dispose of E-Waste Safely</h2>
+            <p>Follow these simple steps before disposing of electronic items.</p>
+        </div>
+
+        <div class="guide-grid">
+
+            <div class="guide-card">
+                <span>🔐</span>
+                <h3>Remove Personal Data</h3>
+                <p>Back up important files and erase personal information from devices.</p>
+            </div>
+
+            <div class="guide-card">
+                <span>🔋</span>
+                <h3>Handle Batteries Carefully</h3>
+                <p>Do not burn, crush or throw batteries into regular household waste.</p>
+            </div>
+
+            <div class="guide-card">
+                <span>♻️</span>
+                <h3>Choose Proper Recycling</h3>
+                <p>Use an authorized e-waste collection or recycling facility.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>🌱 EcoCycle</h3>
+        <p>Reduce E-Waste. Recycle Responsibly. Protect Our Planet.</p>
+        <p>© 2026 EcoCycle E-Waste Management System</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
